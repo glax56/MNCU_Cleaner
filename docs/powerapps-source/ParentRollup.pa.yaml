@@ -1,0 +1,2302 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  ParentRollup:
+    Properties:
+      Fill: =RGBA(234, 235, 235, 1)
+      LoadingSpinnerColor: =RGBA(0, 147, 173, 1)
+    Children:
+      - hdr2Bar:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(29, 23, 64, 1)
+            Height: =56
+            Width: =1366
+      - selCardBg:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(170, 172, 172, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =2
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =688
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =720
+            X: =16
+            Y: =68
+      - selCardStrip:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(224, 242, 245, 1)
+            Height: =25
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =718
+            X: =17
+            Y: =69
+      - entHeadBg:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(234, 235, 235, 1)
+            Height: =22
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =692
+            X: =30
+            Y: =174
+      - setCardBg:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(170, 172, 172, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =2
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =688
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =598
+            X: =752
+            Y: =68
+      - setCardStrip:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(224, 242, 245, 1)
+            Height: =25
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =596
+            X: =753
+            Y: =69
+      - logCardBg:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(170, 172, 172, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =2
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =688
+            Visible: =varRollAudit && !varRollPrompt
+            Width: =1334
+            X: =16
+            Y: =68
+      - logCardStrip:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(224, 242, 245, 1)
+            Height: =25
+            Visible: =varRollAudit && !varRollPrompt
+            Width: =1332
+            X: =17
+            Y: =69
+      - logHeadBg:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(234, 235, 235, 1)
+            Height: =24
+            Visible: =varRollAudit && !varRollPrompt
+            Width: =1306
+            X: =30
+            Y: =100
+      - pmCardBg:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(170, 172, 172, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =2
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =688
+            Visible: =varRollPrompt
+            Width: =1334
+            X: =16
+            Y: =68
+      - pmCardStrip:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(224, 242, 245, 1)
+            Height: =25
+            Visible: =varRollPrompt
+            Width: =1332
+            X: =17
+            Y: =69
+      - pmHeadBg:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(234, 235, 235, 1)
+            Height: =24
+            Visible: =varRollPrompt
+            Width: =1306
+            X: =30
+            Y: =190
+      - hdr2Title:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =56
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =12
+            Text: ="HUMAN VALIDATION & ENTITY MATCHING"
+            Width: =340
+            X: =24
+      - s2TabReview:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =%Align.RESERVED%.Center
+            BorderColor: =RGBA(255, 255, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(29, 23, 64, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            HoverBorderColor: =RGBA(255, 255, 255, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 147, 173, 1)
+            OnSelect: =Navigate(EntityMatching, ScreenTransition.None)
+            PressedBorderColor: =RGBA(255, 255, 255, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 147, 173, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =10
+            Text: ="Review queue"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Width: =140
+            X: =372
+            Y: =12
+      - s2TabRollup:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =%Align.RESERVED%.Center
+            BorderColor: =RGBA(255, 255, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(29, 23, 64, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            HoverBorderColor: =RGBA(255, 255, 255, 1)
+            HoverColor: =RGBA(29, 23, 64, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            PressedBorderColor: =RGBA(255, 255, 255, 1)
+            PressedColor: =RGBA(29, 23, 64, 1)
+            PressedFill: =RGBA(255, 255, 255, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =10
+            Text: ="Parent rollup"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Width: =140
+            X: =518
+            Y: =12
+      - hdr2Mode:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            Height: =20
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: ="FABRIC SQL  •  " & First('gold.vw_review_stats').entities & " entities  •  " & First('gold.vw_review_stats').active_overrides & " active overrides"
+            Width: =356
+            X: =812
+            Y: =18
+      - btnRollLog:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =%Align.RESERVED%.Center
+            BorderColor: =RGBA(0, 147, 173, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(0, 147, 173, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            HoverBorderColor: =RGBA(255, 255, 255, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(64, 174, 194, 1)
+            OnSelect: =Set(varRollPrompt, false); Set(varRollAudit, !varRollAudit)
+            PressedBorderColor: =RGBA(255, 255, 255, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(64, 174, 194, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =10
+            Text: =If(varRollAudit, "←  Back to rollup", "⟲  Override log (" & First('gold.vw_review_stats').override_rows & ")")
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Width: =172
+            X: =1176
+            Y: =12
+      - selCardTitle:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(29, 23, 64, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =25
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: ="1   SELECT ENTITIES   —   click rows to select one or many"
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =696
+            Wrap: =false
+            X: =28
+            Y: =69
+      - txtEntSearch:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(170, 172, 172, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(42, 44, 44, 1)
+            Default: =""
+            DelayOutput: =true
+            DisabledBorderColor: =ColorFade(Self.BorderColor, 40%)
+            DisabledColor: =RGBA(42, 44, 44, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            FocusedBorderColor: =RGBA(0, 147, 173, 1)
+            FocusedBorderThickness: =3
+            Font: =Font.Arial
+            FontWeight: =%FontWeight.RESERVED%.Normal
+            Format: =%TextFormat.RESERVED%.Text
+            Height: =32
+            HintText: ="Search entity or parent (starts with)"
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =RGBA(42, 44, 44, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            Mode: =%TextMode.RESERVED%.SingleLine
+            PaddingLeft: =10
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =10
+            VirtualKeyboardMode: =%VirtualKeyboardMode.RESERVED%.Auto
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =420
+            X: =30
+            Y: =102
+      - rfAll:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =%Align.RESERVED%.Center
+            BorderColor: =If(varRollFilter = "all", RGBA(0, 147, 173, 1), RGBA(212, 213, 214, 1))
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =If(varRollFilter = "all", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =If(varRollFilter = "all", RGBA(0, 147, 173, 1), RGBA(255, 255, 255, 1))
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =28
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =If(varRollFilter = "all", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+            HoverFill: =If(varRollFilter = "all", RGBA(64, 174, 194, 1), RGBA(224, 242, 245, 1))
+            OnSelect: =Set(varRollFilter, "all")
+            PressedBorderColor: =RGBA(0, 147, 173, 1)
+            PressedColor: =If(varRollFilter = "all", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+            PressedFill: =If(varRollFilter = "all", RGBA(64, 174, 194, 1), RGBA(224, 242, 245, 1))
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =9
+            Text: ="All"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =86
+            X: =462
+            Y: =104
+      - rfOverride:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =%Align.RESERVED%.Center
+            BorderColor: =If(varRollFilter = "override", RGBA(0, 147, 173, 1), RGBA(212, 213, 214, 1))
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =If(varRollFilter = "override", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =If(varRollFilter = "override", RGBA(0, 147, 173, 1), RGBA(255, 255, 255, 1))
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =28
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =If(varRollFilter = "override", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+            HoverFill: =If(varRollFilter = "override", RGBA(64, 174, 194, 1), RGBA(224, 242, 245, 1))
+            OnSelect: =Set(varRollFilter, "override")
+            PressedBorderColor: =RGBA(0, 147, 173, 1)
+            PressedColor: =If(varRollFilter = "override", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+            PressedFill: =If(varRollFilter = "override", RGBA(64, 174, 194, 1), RGBA(224, 242, 245, 1))
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =9
+            Text: ="Overridden"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =86
+            X: =552
+            Y: =104
+      - rfNoParent:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =%Align.RESERVED%.Center
+            BorderColor: =If(varRollFilter = "noparent", RGBA(0, 147, 173, 1), RGBA(212, 213, 214, 1))
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =If(varRollFilter = "noparent", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =If(varRollFilter = "noparent", RGBA(0, 147, 173, 1), RGBA(255, 255, 255, 1))
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =28
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =If(varRollFilter = "noparent", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+            HoverFill: =If(varRollFilter = "noparent", RGBA(64, 174, 194, 1), RGBA(224, 242, 245, 1))
+            OnSelect: =Set(varRollFilter, "noparent")
+            PressedBorderColor: =RGBA(0, 147, 173, 1)
+            PressedColor: =If(varRollFilter = "noparent", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+            PressedFill: =If(varRollFilter = "noparent", RGBA(64, 174, 194, 1), RGBA(224, 242, 245, 1))
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =9
+            Text: ="No parent"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =86
+            X: =642
+            Y: =104
+      - lblSelCount:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(29, 23, 64, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =26
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =10
+            Text: =CountRows(colSel) & " selected   •   " & If(CountRows(galEntities.AllItems) >= 2000, "2,000+ match • search to narrow", CountRows(galEntities.AllItems) & " shown")
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =420
+            X: =30
+            Y: =142
+      - btnSelAll:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =%Align.RESERVED%.Center
+            BorderColor: =RGBA(212, 213, 214, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(42, 44, 44, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =28
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =RGBA(42, 44, 44, 1)
+            HoverFill: =RGBA(224, 242, 245, 1)
+            OnSelect: |-
+              =ForAll(galEntities.AllItems As g, If(IsBlank(LookUp(colSel, Name_Clean = g.Name_Clean)), Collect(colSel, {Name_Clean: g.Name_Clean, parent: Coalesce(g.Effective_Parent, "")})))
+            PressedBorderColor: =RGBA(0, 147, 173, 1)
+            PressedColor: =RGBA(42, 44, 44, 1)
+            PressedFill: =RGBA(224, 242, 245, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =9
+            Text: ="Select all shown"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =130
+            X: =462
+            Y: =140
+      - btnSelNone:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =%Align.RESERVED%.Center
+            BorderColor: =RGBA(212, 213, 214, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(42, 44, 44, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =28
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =RGBA(42, 44, 44, 1)
+            HoverFill: =RGBA(224, 242, 245, 1)
+            OnSelect: =Clear(colSel)
+            PressedBorderColor: =RGBA(0, 147, 173, 1)
+            PressedColor: =RGBA(42, 44, 44, 1)
+            PressedFill: =RGBA(224, 242, 245, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =9
+            Text: ="Clear selection"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =130
+            X: =598
+            Y: =140
+      - entHeadName:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(84, 88, 89, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =8
+            Text: ="ENTITY  (Name_Clean)"
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =380
+            X: =40
+            Y: =174
+      - entHeadParent:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(84, 88, 89, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =8
+            Text: ="CURRENT PARENT   ( ● = override )"
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =188
+            X: =470
+            Y: =174
+      - entHeadRaw:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(84, 88, 89, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =8
+            Text: ="RAW"
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =68
+            X: =644
+            Y: =174
+      - galEntities:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DelayItemLoading: =false
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Height: =552
+            Items: |-
+              =If(varRollFilter = "override",
+                  Sort(Filter('gold.vw_entities', has_override = 1, StartsWith(Name_Clean, txtEntSearch.Text) || StartsWith(Effective_Parent, txtEntSearch.Text)), Name_Clean, SortOrder.Ascending),
+                  varRollFilter = "noparent",
+                  Sort(Filter('gold.vw_entities', IsBlank(Effective_Parent), StartsWith(Name_Clean, txtEntSearch.Text)), Name_Clean, SortOrder.Ascending),
+                  Sort(Filter('gold.vw_entities', StartsWith(Name_Clean, txtEntSearch.Text) || StartsWith(Effective_Parent, txtEntSearch.Text)), Name_Clean, SortOrder.Ascending)
+              )
+            LoadingSpinner: =%LoadingSpinner.RESERVED%.None
+            TemplateSize: =40
+            Transition: =%Transition.RESERVED%.None
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =705
+            X: =30
+            Y: =196
+          Children:
+            - entDivider:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 255, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =RGBA(212, 213, 214, 1)
+                  Height: =1
+                  Width: =692
+                  Y: =39
+            - entName:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  BorderThickness: =0
+                  Color: =RGBA(42, 44, 44, 1)
+                  DisabledBorderColor: =RGBA(212, 213, 214, 1)
+                  DisabledColor: =RGBA(84, 88, 89, 1)
+                  DisabledFill: =RGBA(234, 235, 235, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =If(!IsBlank(LookUp(colSel, Name_Clean = ThisItem.Name_Clean)), RGBA(224, 242, 245, 1), RGBA(255, 255, 255, 1))
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Bold
+                  Height: =39
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(42, 44, 44, 1)
+                  HoverFill: =If(!IsBlank(LookUp(colSel, Name_Clean = ThisItem.Name_Clean)), RGBA(191, 228, 235, 1), RGBA(224, 242, 245, 1))
+                  OnSelect: |-
+                    =If(IsBlank(LookUp(colSel, Name_Clean = ThisItem.Name_Clean)), Collect(colSel, {Name_Clean: ThisItem.Name_Clean, parent: Coalesce(ThisItem.Effective_Parent, "")}), Remove(colSel, LookUp(colSel, Name_Clean = ThisItem.Name_Clean)))
+                  PaddingLeft: =10
+                  PaddingRight: =10
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedColor: =RGBA(42, 44, 44, 1)
+                  PressedFill: =If(!IsBlank(LookUp(colSel, Name_Clean = ThisItem.Name_Clean)), RGBA(191, 228, 235, 1), RGBA(224, 242, 245, 1))
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Size: =10
+                  Text: =If(!IsBlank(LookUp(colSel, Name_Clean = ThisItem.Name_Clean)), "☑   ", "☐   ") & ThisItem.Name_Clean
+                  VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+                  Width: =430
+            - entParent:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  BorderThickness: =0
+                  Color: =If(ThisItem.has_override = 1, RGBA(0, 147, 173, 1), RGBA(84, 88, 89, 1))
+                  DisabledBorderColor: =RGBA(212, 213, 214, 1)
+                  DisabledColor: =RGBA(84, 88, 89, 1)
+                  DisabledFill: =RGBA(234, 235, 235, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =If(!IsBlank(LookUp(colSel, Name_Clean = ThisItem.Name_Clean)), RGBA(224, 242, 245, 1), RGBA(255, 255, 255, 1))
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Normal
+                  Height: =39
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(42, 44, 44, 1)
+                  HoverFill: =If(!IsBlank(LookUp(colSel, Name_Clean = ThisItem.Name_Clean)), RGBA(191, 228, 235, 1), RGBA(224, 242, 245, 1))
+                  OnSelect: |-
+                    =If(IsBlank(LookUp(colSel, Name_Clean = ThisItem.Name_Clean)), Collect(colSel, {Name_Clean: ThisItem.Name_Clean, parent: Coalesce(ThisItem.Effective_Parent, "")}), Remove(colSel, LookUp(colSel, Name_Clean = ThisItem.Name_Clean)))
+                  PaddingLeft: =10
+                  PaddingRight: =10
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedColor: =RGBA(42, 44, 44, 1)
+                  PressedFill: =If(!IsBlank(LookUp(colSel, Name_Clean = ThisItem.Name_Clean)), RGBA(191, 228, 235, 1), RGBA(224, 242, 245, 1))
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Size: =10
+                  Text: =If(IsBlank(ThisItem.Effective_Parent), "—", ThisItem.Effective_Parent) & If(ThisItem.has_override = 1, "   ●", "")
+                  VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+                  Width: =196
+                  X: =430
+            - entCount:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =Align.Right
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  BorderThickness: =0
+                  Color: =RGBA(42, 44, 44, 1)
+                  DisabledBorderColor: =RGBA(212, 213, 214, 1)
+                  DisabledColor: =RGBA(84, 88, 89, 1)
+                  DisabledFill: =RGBA(234, 235, 235, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =If(!IsBlank(LookUp(colSel, Name_Clean = ThisItem.Name_Clean)), RGBA(224, 242, 245, 1), RGBA(255, 255, 255, 1))
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Normal
+                  Height: =39
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(42, 44, 44, 1)
+                  HoverFill: =If(!IsBlank(LookUp(colSel, Name_Clean = ThisItem.Name_Clean)), RGBA(191, 228, 235, 1), RGBA(224, 242, 245, 1))
+                  OnSelect: |-
+                    =If(IsBlank(LookUp(colSel, Name_Clean = ThisItem.Name_Clean)), Collect(colSel, {Name_Clean: ThisItem.Name_Clean, parent: Coalesce(ThisItem.Effective_Parent, "")}), Remove(colSel, LookUp(colSel, Name_Clean = ThisItem.Name_Clean)))
+                  PaddingLeft: =10
+                  PaddingRight: =10
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedColor: =RGBA(42, 44, 44, 1)
+                  PressedFill: =If(!IsBlank(LookUp(colSel, Name_Clean = ThisItem.Name_Clean)), RGBA(191, 228, 235, 1), RGBA(224, 242, 245, 1))
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Size: =10
+                  Text: =Text(ThisItem.raw_count)
+                  VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+                  Width: =66
+                  X: =626
+      - setCardTitle:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(29, 23, 64, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =25
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: ="2   SET THE PARENT"
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =574
+            Wrap: =false
+            X: =764
+            Y: =69
+      - lblSelHead:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(42, 44, 44, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =20
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =10
+            Text: ="Selected entities  (" & CountRows(colSel) & ")"
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =570
+            X: =766
+            Y: =100
+      - galSelected:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DelayItemLoading: =false
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Height: =200
+            Items: =colSel
+            LoadingSpinner: =%LoadingSpinner.RESERVED%.None
+            TemplateSize: =30
+            Transition: =%Transition.RESERVED%.None
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =570
+            X: =766
+            Y: =122
+          Children:
+            - selDivider:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 255, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =RGBA(212, 213, 214, 1)
+                  Height: =1
+                  Width: =570
+                  Y: =29
+            - selName:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =%Align.RESERVED%.Left
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  Color: =RGBA(42, 44, 44, 1)
+                  DisabledColor: =RGBA(186, 186, 186, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Bold
+                  Height: =29
+                  Live: =%Live.RESERVED%.Off
+                  Overflow: =%Overflow.RESERVED%.Hidden
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Role: =%TextRole.RESERVED%.Default
+                  Size: =10
+                  Text: =ThisItem.Name_Clean
+                  Width: =380
+                  Wrap: =false
+                  X: =8
+            - selParent:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =%Align.RESERVED%.Left
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  Color: =RGBA(84, 88, 89, 1)
+                  DisabledColor: =RGBA(186, 186, 186, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Font: =Font.Arial
+                  Height: =29
+                  Live: =%Live.RESERVED%.Off
+                  Overflow: =%Overflow.RESERVED%.Hidden
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Role: =%TextRole.RESERVED%.Default
+                  Size: =9
+                  Text: =Coalesce(ThisItem.parent, "no parent")
+                  Width: =130
+                  Wrap: =false
+                  X: =392
+            - selRemove:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =%Align.RESERVED%.Center
+                  BorderColor: =RGBA(212, 213, 214, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  BorderThickness: =1
+                  Color: =RGBA(42, 44, 44, 1)
+                  DisabledBorderColor: =RGBA(212, 213, 214, 1)
+                  DisabledColor: =RGBA(84, 88, 89, 1)
+                  DisabledFill: =RGBA(234, 235, 235, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Bold
+                  Height: =26
+                  HoverBorderColor: =RGBA(0, 147, 173, 1)
+                  HoverColor: =RGBA(42, 44, 44, 1)
+                  HoverFill: =RGBA(224, 242, 245, 1)
+                  OnSelect: =Remove(colSel, LookUp(colSel, Name_Clean = ThisItem.Name_Clean))
+                  PressedBorderColor: =RGBA(0, 147, 173, 1)
+                  PressedColor: =RGBA(42, 44, 44, 1)
+                  PressedFill: =RGBA(224, 242, 245, 1)
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  Size: =9
+                  Text: ="✕"
+                  VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+                  Width: =34
+                  X: =530
+                  Y: =2
+      - selEmpty:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(84, 88, 89, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =10
+            Text: ="Nothing selected yet. Click entities on the left to add them."
+            Visible: =(!varRollAudit && !varRollPrompt) && (IsEmpty(colSel))
+            Width: =570
+            X: =766
+            Y: =190
+      - capNewParent:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(42, 44, 44, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =16
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: ="New parent name"
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =570
+            X: =766
+            Y: =334
+      - txtRollParent:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(170, 172, 172, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(42, 44, 44, 1)
+            Default: =varRollParent
+            DisabledBorderColor: =ColorFade(Self.BorderColor, 40%)
+            DisabledColor: =RGBA(42, 44, 44, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            FocusedBorderColor: =RGBA(0, 147, 173, 1)
+            FocusedBorderThickness: =3
+            Font: =Font.Arial
+            FontWeight: =%FontWeight.RESERVED%.Normal
+            Format: =%TextFormat.RESERVED%.Text
+            Height: =32
+            HintText: ="Type a parent, or pick an existing one below"
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =RGBA(42, 44, 44, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            Mode: =%TextMode.RESERVED%.SingleLine
+            PaddingLeft: =10
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =11
+            VirtualKeyboardMode: =%VirtualKeyboardMode.RESERVED%.Auto
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =570
+            X: =766
+            Y: =352
+      - capExisting:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(84, 88, 89, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =16
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: ="EXISTING PARENTS   (click to use)"
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =570
+            X: =766
+            Y: =392
+      - galParents:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DelayItemLoading: =false
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Height: =150
+            Items: |-
+              =With({t: Trim(txtRollParent.Text)}, ForAll(Sort(Filter('gold.vw_parents', IsBlank(t) || StartsWith(parent, t)), entity_count, SortOrder.Descending) As p, {v: p.parent, n: p.entity_count}))
+            LoadingSpinner: =%LoadingSpinner.RESERVED%.None
+            TemplateSize: =26
+            Transition: =%Transition.RESERVED%.None
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =570
+            X: =766
+            Y: =410
+          Children:
+            - parDivider:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 255, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =RGBA(234, 235, 235, 1)
+                  Height: =1
+                  OnSelect: =Set(varRollParent, ThisItem.v); Reset(txtRollParent)
+                  Width: =570
+                  Y: =25
+            - parBtn:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  BorderThickness: =0
+                  Color: =RGBA(42, 44, 44, 1)
+                  DisabledBorderColor: =RGBA(212, 213, 214, 1)
+                  DisabledColor: =RGBA(84, 88, 89, 1)
+                  DisabledFill: =RGBA(234, 235, 235, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =If(ThisItem.v = Trim(txtRollParent.Text), RGBA(191, 228, 235, 1), RGBA(255, 255, 255, 1))
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Normal
+                  Height: =25
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(42, 44, 44, 1)
+                  HoverFill: =RGBA(224, 242, 245, 1)
+                  OnSelect: =Set(varRollParent, ThisItem.v); Reset(txtRollParent)
+                  PaddingLeft: =10
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedColor: =RGBA(42, 44, 44, 1)
+                  PressedFill: =RGBA(224, 242, 245, 1)
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Size: =10
+                  Text: =ThisItem.v & "     (" & ThisItem.n & If(ThisItem.n = 1, " entity)", " entities)")
+                  VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+                  Width: =570
+      - capRollComment:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(42, 44, 44, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =16
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: ="Reason for the override   (required)"
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =570
+            X: =766
+            Y: =570
+      - txtRollComment:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(170, 172, 172, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(42, 44, 44, 1)
+            Default: =""
+            DisabledBorderColor: =ColorFade(Self.BorderColor, 40%)
+            DisabledColor: =RGBA(42, 44, 44, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            FocusedBorderColor: =RGBA(0, 147, 173, 1)
+            FocusedBorderThickness: =3
+            Font: =Font.Arial
+            FontWeight: =%FontWeight.RESERVED%.Normal
+            Format: =%TextFormat.RESERVED%.Text
+            Height: =34
+            HintText: ="Why these entities roll up to this parent"
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =RGBA(42, 44, 44, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            Mode: =TextMode.MultiLine
+            PaddingLeft: =10
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =10
+            VirtualKeyboardMode: =%VirtualKeyboardMode.RESERVED%.Auto
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =570
+            X: =766
+            Y: =588
+      - rollPreview:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(0, 124, 88, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: |-
+              =If(IsEmpty(colSel) || IsBlank(Trim(txtRollParent.Text)), "Select entities and a parent to preview the change.",
+                  "Will set the parent of " & CountRows(colSel) & If(CountRows(colSel) = 1, " entity", " entities") & " (" &
+                  Sum(colSel As s, LookUp('gold.vw_entities', Name_Clean = s.Name_Clean).raw_count) & " raw names) to “" & Trim(txtRollParent.Text) & "”." &
+                  If(CountRows(Filter(colSel, !IsBlank(parent))) > 0, "  If other entities share the current parent, you will choose what happens to them next.", ""))
+            VerticalAlign: =VerticalAlign.Top
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =570
+            X: =766
+            Y: =626
+      - btnRollApply:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =%Align.RESERVED%.Center
+            BorderColor: =RGBA(29, 23, 64, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =If(CountRows(colSel) = 0, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =RGBA(29, 23, 64, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 147, 173, 1)
+            OnSelect: |-
+              =With(
+                  {p: Trim(txtRollParent.Text), cm: Trim(txtRollComment.Text), n: CountRows(colSel)},
+                  If(
+                      n = 0, Notify("Select at least one entity on the left", NotificationType.Warning),
+                      IsBlank(p), Notify("Enter or pick a parent name", NotificationType.Warning); SetFocus(txtRollParent),
+                      IsBlank(cm), Notify("Add a reason for this override", NotificationType.Warning); SetFocus(txtRollComment),
+                      // other entities that currently share a parent with the selection (one delegated query per parent)
+                      Clear(colSib); Clear(colSibParents);
+                      ForAll(Filter(colSel, !IsBlank(parent)) As a, If(!(a.parent in colSibParents.p), Collect(colSibParents, {p: a.parent})));
+                      ForAll(colSibParents As sp, Collect(colSib, ForAll(Filter('gold.vw_entities', Effective_Parent = sp.p) As x,
+                          {Name_Clean: x.Name_Clean, parent: Coalesce(x.Effective_Parent, ""), action: "move"})));
+                      RemoveIf(colSib, Name_Clean in colSel.Name_Clean || parent = p);
+                      If(IsEmpty(colSib), With(
+                  {p: Trim(txtRollParent.Text), cm: Trim(txtRollComment.Text), batch: "B" & Text(Now(), "yyyymmddhhmmss"),
+                   nMove: CountRows(Filter(colSib, action = "move")), nKeep: CountRows(Filter(colSib, action = "keep")),
+                   nRemove: CountRows(Filter(colSib, action = "remove"))},
+                  ClearCollect(colRollSet, ForAll(colSel As a, {Name_Clean: a.Name_Clean, new_parent: p, role: "selected"}));
+                  Collect(colRollSet, ForAll(Filter(colSib, action <> "keep") As b,
+                      {Name_Clean: b.Name_Clean, new_parent: If(b.action = "move", p, ""),
+                       role: If(b.action = "move", "moved with selection from " & b.parent, "parent removed, was " & b.parent)}));
+                  Set(varRollOk, true);
+                  // one override row per entity (same batch). The view shows it immediately; the notebook applies it to Master_Name_Cleanup.
+                  IfError(
+                      ForAll(colRollSet As e,
+                          Patch('gold.parent_overrides', Defaults('gold.parent_overrides'), {batch_id: batch, Name_Clean: e.Name_Clean, new_parent: e.new_parent,
+                              previous_parent: Coalesce(LookUp('gold.vw_entities', Name_Clean = e.Name_Clean).Effective_Parent, ""),
+                              comment: cm & If(e.role = "selected", "", "   [" & e.role & "]"),
+                              applied_by: User().Email, applied_at: Now(), is_active: 1})),
+                      Set(varRollOk, false); Set(varRollMsg, "Save failed: " & FirstError.Message); Notify("Save failed: " & FirstError.Message, NotificationType.Error)
+                  );
+                  If(varRollOk,
+                      Refresh('gold.parent_overrides'); Refresh('gold.vw_entities'); Refresh('gold.vw_parents'); Refresh('gold.vw_review_stats');
+                      Set(varRollMsg, "Override applied (batch " & batch & "): " & CountRows(colSel) & " selected" &
+                          If(nMove > 0, ",  " & nMove & " moved with them", "") & If(nRemove > 0, ",  " & nRemove & " parent removed", "") &
+                          If(nKeep > 0, ",  " & nKeep & " kept on their old parent", "") & "   →   “" & p & "”");
+                      Notify("Override applied to " & CountRows(colRollSet) & If(CountRows(colRollSet) = 1, " entity", " entities"), NotificationType.Success);
+                      Clear(colSel); Clear(colSib); Set(varRollPrompt, false); Set(varRollParent, ""); Reset(txtRollParent); Reset(txtRollComment)
+                  )
+              ), Set(varRollPrompt, true))
+                  )
+              )
+            PressedBorderColor: =RGBA(0, 147, 173, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 147, 173, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =11
+            Text: =If(CountRows(colSel) = 0, "✓  Apply override", "✓  Apply override to " & CountRows(colSel) & If(CountRows(colSel) = 1, " entity", " entities"))
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =330
+            X: =766
+            Y: =670
+      - btnRollReset:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =%Align.RESERVED%.Center
+            BorderColor: =RGBA(212, 213, 214, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(42, 44, 44, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =RGBA(42, 44, 44, 1)
+            HoverFill: =RGBA(224, 242, 245, 1)
+            OnSelect: =Clear(colSel); Set(varRollParent, ""); Reset(txtRollParent); Reset(txtRollComment)
+            PressedBorderColor: =RGBA(0, 147, 173, 1)
+            PressedColor: =RGBA(42, 44, 44, 1)
+            PressedFill: =RGBA(224, 242, 245, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =11
+            Text: ="Clear form"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =230
+            X: =1106
+            Y: =670
+      - rollMsg:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =If("failed" in varRollMsg, RGBA(228, 0, 43, 1), RGBA(0, 124, 88, 1))
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =36
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: =varRollMsg
+            VerticalAlign: =VerticalAlign.Top
+            Visible: =!varRollAudit && !varRollPrompt
+            Width: =570
+            X: =766
+            Y: =712
+      - logCardTitle:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(29, 23, 64, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =25
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: ="OVERRIDE LOG   —   newest first; undo a single entity or a whole batch"
+            Visible: =varRollAudit && !varRollPrompt
+            Width: =1310
+            Wrap: =false
+            X: =28
+            Y: =69
+      - logColStatus:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(84, 88, 89, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =8
+            Text: ="STATUS"
+            Visible: =varRollAudit && !varRollPrompt
+            Width: =80
+            X: =42
+            Y: =100
+      - logColEntity:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(84, 88, 89, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =8
+            Text: ="ENTITY   /   PARENT CHANGE"
+            Visible: =varRollAudit && !varRollPrompt
+            Width: =400
+            X: =128
+            Y: =100
+      - logColWho:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(84, 88, 89, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =8
+            Text: ="APPLIED BY   /   REASON"
+            Visible: =varRollAudit && !varRollPrompt
+            Width: =420
+            X: =556
+            Y: =100
+      - logColAct:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(84, 88, 89, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =8
+            Text: ="UNDO"
+            Visible: =varRollAudit && !varRollPrompt
+            Width: =200
+            X: =1008
+            Y: =100
+      - galOvLog:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DelayItemLoading: =false
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Height: =624
+            Items: =Sort('gold.parent_overrides', override_id, SortOrder.Descending)
+            LoadingSpinner: =%LoadingSpinner.RESERVED%.None
+            TemplateSize: =56
+            Transition: =%Transition.RESERVED%.None
+            Visible: =varRollAudit && !varRollPrompt
+            Width: =1306
+            X: =30
+            Y: =124
+          Children:
+            - ovDivider:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 255, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =RGBA(212, 213, 214, 1)
+                  Height: =1
+                  Width: =1306
+                  Y: =55
+            - ovBadge:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  Color: =RGBA(255, 255, 255, 1)
+                  DisabledColor: =RGBA(186, 186, 186, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =If(ThisItem.is_active = 1, RGBA(0, 124, 88, 1), RGBA(84, 88, 89, 1))
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Bold
+                  Height: =20
+                  Live: =%Live.RESERVED%.Off
+                  Overflow: =%Overflow.RESERVED%.Hidden
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Role: =%TextRole.RESERVED%.Default
+                  Size: =8
+                  Text: =If(ThisItem.is_active = 1, "ACTIVE", "UNDONE")
+                  Width: =90
+                  X: =12
+                  Y: =8
+            - ovName:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =%Align.RESERVED%.Left
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  Color: =RGBA(42, 44, 44, 1)
+                  DisabledColor: =RGBA(186, 186, 186, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Bold
+                  Height: =24
+                  Live: =%Live.RESERVED%.Off
+                  Overflow: =%Overflow.RESERVED%.Hidden
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Role: =%TextRole.RESERVED%.Default
+                  Size: =10
+                  Text: =ThisItem.Name_Clean
+                  Width: =420
+                  Wrap: =false
+                  X: =112
+                  Y: =4
+            - ovChange:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =%Align.RESERVED%.Left
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  Color: =RGBA(84, 88, 89, 1)
+                  DisabledColor: =RGBA(186, 186, 186, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Font: =Font.Arial
+                  Height: =22
+                  Live: =%Live.RESERVED%.Off
+                  Overflow: =%Overflow.RESERVED%.Hidden
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Role: =%TextRole.RESERVED%.Default
+                  Size: =9
+                  Text: =Coalesce(ThisItem.previous_parent, "(no parent)") & "   →   " & ThisItem.new_parent
+                  Width: =420
+                  Wrap: =false
+                  X: =112
+                  Y: =28
+            - ovWho:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =%Align.RESERVED%.Left
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  Color: =RGBA(42, 44, 44, 1)
+                  DisabledColor: =RGBA(186, 186, 186, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Font: =Font.Arial
+                  Height: =24
+                  Live: =%Live.RESERVED%.Off
+                  Overflow: =%Overflow.RESERVED%.Hidden
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Role: =%TextRole.RESERVED%.Default
+                  Size: =9
+                  Text: =ThisItem.applied_by & "   •   " & Text(ThisItem.applied_at, "mmm d, yyyy h:mm AM/PM") & "   •   batch " & ThisItem.batch_id
+                  Width: =440
+                  Wrap: =false
+                  X: =540
+                  Y: =4
+            - ovWhy:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =%Align.RESERVED%.Left
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  Color: =RGBA(84, 88, 89, 1)
+                  DisabledColor: =RGBA(186, 186, 186, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Font: =Font.Arial
+                  Height: =22
+                  Live: =%Live.RESERVED%.Off
+                  Overflow: =%Overflow.RESERVED%.Hidden
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Role: =%TextRole.RESERVED%.Default
+                  Size: =9
+                  Text: ="“" & ThisItem.comment & "”" & If(ThisItem.is_active = 1, "", "   •   undone by " & ThisItem.undone_by & " " & Text(ThisItem.undone_at, "mmm d h:mm AM/PM"))
+                  Width: =440
+                  Wrap: =false
+                  X: =540
+                  Y: =28
+            - btnOvUndo:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =%Align.RESERVED%.Center
+                  BorderColor: =RGBA(212, 213, 214, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  BorderThickness: =1
+                  Color: =RGBA(42, 44, 44, 1)
+                  DisabledBorderColor: =RGBA(212, 213, 214, 1)
+                  DisabledColor: =RGBA(84, 88, 89, 1)
+                  DisabledFill: =RGBA(234, 235, 235, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Bold
+                  Height: =30
+                  HoverBorderColor: =RGBA(0, 147, 173, 1)
+                  HoverColor: =RGBA(42, 44, 44, 1)
+                  HoverFill: =RGBA(224, 242, 245, 1)
+                  OnSelect: |-
+                    =ClearCollect(colOvWork, ForAll(Filter('gold.parent_overrides', is_active = 1 && override_id = ThisItem.override_id) As u, {override_id: u.override_id, Name_Clean: u.Name_Clean}));
+                    If(IsEmpty(colOvWork), Notify("Nothing to undo", NotificationType.Warning),
+                        Set(varRollOk, true);
+                        // mark the rows undone; the view falls back to the previous active override, else the parent before any override
+                        IfError(
+                            ForAll(colOvWork As u, Patch('gold.parent_overrides', LookUp('gold.parent_overrides', override_id = u.override_id), {is_active: 0, undone_by: User().Email, undone_at: Now()})),
+                            Set(varRollOk, false); Set(varRollMsg, "Undo failed: " & FirstError.Message); Notify("Undo failed: " & FirstError.Message, NotificationType.Error)
+                        );
+                        If(varRollOk,
+                            Refresh('gold.parent_overrides'); Refresh('gold.vw_entities'); Refresh('gold.vw_parents'); Refresh('gold.vw_review_stats');
+                            Set(varRollMsg, "Undid 1 entity: " & CountRows(colOvWork) & If(CountRows(colOvWork) = 1, " override", " overrides") & " reversed");
+                            Notify("Undone: " & CountRows(colOvWork) & If(CountRows(colOvWork) = 1, " override", " overrides") & " reversed", NotificationType.Information)
+                        )
+                    )
+                  PressedBorderColor: =RGBA(0, 147, 173, 1)
+                  PressedColor: =RGBA(42, 44, 44, 1)
+                  PressedFill: =RGBA(224, 242, 245, 1)
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  Size: =9
+                  Text: ="↺  Undo"
+                  VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+                  Visible: =ThisItem.is_active = 1
+                  Width: =96
+                  X: =992
+                  Y: =12
+            - btnOvUndoBatch:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =%Align.RESERVED%.Center
+                  BorderColor: =RGBA(212, 213, 214, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  BorderThickness: =1
+                  Color: =RGBA(42, 44, 44, 1)
+                  DisabledBorderColor: =RGBA(212, 213, 214, 1)
+                  DisabledColor: =RGBA(84, 88, 89, 1)
+                  DisabledFill: =RGBA(234, 235, 235, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Bold
+                  Height: =30
+                  HoverBorderColor: =RGBA(0, 147, 173, 1)
+                  HoverColor: =RGBA(42, 44, 44, 1)
+                  HoverFill: =RGBA(224, 242, 245, 1)
+                  OnSelect: |-
+                    =ClearCollect(colOvWork, ForAll(Filter('gold.parent_overrides', is_active = 1 && batch_id = ThisItem.batch_id) As u, {override_id: u.override_id, Name_Clean: u.Name_Clean}));
+                    If(IsEmpty(colOvWork), Notify("Nothing to undo", NotificationType.Warning),
+                        Set(varRollOk, true);
+                        // mark the rows undone; the view falls back to the previous active override, else the parent before any override
+                        IfError(
+                            ForAll(colOvWork As u, Patch('gold.parent_overrides', LookUp('gold.parent_overrides', override_id = u.override_id), {is_active: 0, undone_by: User().Email, undone_at: Now()})),
+                            Set(varRollOk, false); Set(varRollMsg, "Undo failed: " & FirstError.Message); Notify("Undo failed: " & FirstError.Message, NotificationType.Error)
+                        );
+                        If(varRollOk,
+                            Refresh('gold.parent_overrides'); Refresh('gold.vw_entities'); Refresh('gold.vw_parents'); Refresh('gold.vw_review_stats');
+                            Set(varRollMsg, "Undid batch: " & CountRows(colOvWork) & If(CountRows(colOvWork) = 1, " override", " overrides") & " reversed");
+                            Notify("Undone: " & CountRows(colOvWork) & If(CountRows(colOvWork) = 1, " override", " overrides") & " reversed", NotificationType.Information)
+                        )
+                    )
+                  PressedBorderColor: =RGBA(0, 147, 173, 1)
+                  PressedColor: =RGBA(42, 44, 44, 1)
+                  PressedFill: =RGBA(224, 242, 245, 1)
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  Size: =9
+                  Text: ="↺  Undo batch (" & CountRows(Filter('gold.parent_overrides', batch_id = ThisItem.batch_id && is_active = 1)) & ")"
+                  VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+                  Visible: =ThisItem.is_active = 1 && CountRows(Filter('gold.parent_overrides', batch_id = ThisItem.batch_id && is_active = 1)) > 1
+                  X: =1096
+                  Y: =12
+      - logEmpty:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(84, 88, 89, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =12
+            Text: ="No overrides yet."
+            Visible: =(varRollAudit && !varRollPrompt) && (First('gold.vw_review_stats').override_rows = 0)
+            Width: =1306
+            X: =30
+            Y: =300
+      - pmCardTitle:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(29, 23, 64, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =25
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: ="⚠   OTHER ENTITIES ROLL UP TO THE SAME PARENT"
+            Visible: =varRollPrompt
+            Width: =1310
+            Wrap: =false
+            X: =28
+            Y: =69
+      - pmIntro:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(42, 44, 44, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            Height: =44
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =10
+            Text: ="You are moving " & CountRows(colSel) & If(CountRows(colSel) = 1, " entity", " entities") & " to “" & Trim(txtRollParent.Text) & "”.   " & CountRows(colSib) & If(CountRows(colSib) = 1, " other entity currently rolls", " other entities currently roll") & " up to the same parent (" & Concat(Filter(colSib As o, o.Name_Clean = LookUp(colSib, parent = o.parent).Name_Clean), parent, ",  ") & ").   Choose what happens to each one. By default they all move, so every entity under that parent agrees."
+            VerticalAlign: =VerticalAlign.Top
+            Visible: =varRollPrompt
+            Width: =1306
+            X: =30
+            Y: =100
+      - pmAllMove:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =%Align.RESERVED%.Center
+            BorderColor: =RGBA(212, 213, 214, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(42, 44, 44, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =30
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =RGBA(42, 44, 44, 1)
+            HoverFill: =RGBA(224, 242, 245, 1)
+            OnSelect: |-
+              =UpdateIf(colSib, true, {action: "move"})
+            PressedBorderColor: =RGBA(0, 147, 173, 1)
+            PressedColor: =RGBA(42, 44, 44, 1)
+            PressedFill: =RGBA(224, 242, 245, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =9
+            Text: ="Move all"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =varRollPrompt
+            Width: =170
+            X: =30
+            Y: =150
+      - pmAllKeep:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =%Align.RESERVED%.Center
+            BorderColor: =RGBA(212, 213, 214, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(42, 44, 44, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =30
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =RGBA(42, 44, 44, 1)
+            HoverFill: =RGBA(224, 242, 245, 1)
+            OnSelect: |-
+              =UpdateIf(colSib, true, {action: "keep"})
+            PressedBorderColor: =RGBA(0, 147, 173, 1)
+            PressedColor: =RGBA(42, 44, 44, 1)
+            PressedFill: =RGBA(224, 242, 245, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =9
+            Text: ="Keep all"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =varRollPrompt
+            Width: =150
+            X: =206
+            Y: =150
+      - pmAllRemove:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =%Align.RESERVED%.Center
+            BorderColor: =RGBA(212, 213, 214, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(42, 44, 44, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =30
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =RGBA(42, 44, 44, 1)
+            HoverFill: =RGBA(224, 242, 245, 1)
+            OnSelect: |-
+              =UpdateIf(colSib, true, {action: "remove"})
+            PressedBorderColor: =RGBA(0, 147, 173, 1)
+            PressedColor: =RGBA(42, 44, 44, 1)
+            PressedFill: =RGBA(224, 242, 245, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =9
+            Text: ="Remove parent from all"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =varRollPrompt
+            Width: =210
+            X: =362
+            Y: =150
+      - pmColEntity:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(84, 88, 89, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =8
+            Text: ="ENTITY"
+            Visible: =varRollPrompt
+            Width: =460
+            X: =42
+            Y: =190
+      - pmColParent:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(84, 88, 89, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =8
+            Text: ="CURRENT PARENT"
+            Visible: =varRollPrompt
+            Width: =260
+            X: =512
+            Y: =190
+      - pmColAction:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(84, 88, 89, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =8
+            Text: ="WHAT HAPPENS"
+            Visible: =varRollPrompt
+            Width: =300
+            X: =792
+            Y: =190
+      - galSib:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DelayItemLoading: =false
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Height: =420
+            Items: =Sort(colSib, Name_Clean, SortOrder.Ascending)
+            LoadingSpinner: =%LoadingSpinner.RESERVED%.None
+            TemplateFill: =If(ThisItem.action = "remove", RGBA(241, 226, 224, 1), ThisItem.action = "keep", RGBA(234, 235, 235, 1), RGBA(255, 255, 255, 1))
+            TemplateSize: =40
+            Transition: =%Transition.RESERVED%.None
+            Visible: =varRollPrompt
+            Width: =1306
+            X: =30
+            Y: =214
+          Children:
+            - sibDivider:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 255, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =RGBA(212, 213, 214, 1)
+                  Height: =1
+                  Width: =1306
+                  Y: =39
+            - sibName:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =%Align.RESERVED%.Left
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  Color: =RGBA(42, 44, 44, 1)
+                  DisabledColor: =RGBA(186, 186, 186, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Bold
+                  Height: =39
+                  Live: =%Live.RESERVED%.Off
+                  Overflow: =%Overflow.RESERVED%.Hidden
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Role: =%TextRole.RESERVED%.Default
+                  Size: =10
+                  Text: =ThisItem.Name_Clean
+                  Width: =480
+                  Wrap: =false
+                  X: =12
+            - sibParent:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =%Align.RESERVED%.Left
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  Color: =RGBA(84, 88, 89, 1)
+                  DisabledColor: =RGBA(186, 186, 186, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Font: =Font.Arial
+                  Height: =39
+                  Live: =%Live.RESERVED%.Off
+                  Overflow: =%Overflow.RESERVED%.Hidden
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Role: =%TextRole.RESERVED%.Default
+                  Size: =10
+                  Text: =ThisItem.parent
+                  Width: =270
+                  Wrap: =false
+                  X: =500
+            - sibMove:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =%Align.RESERVED%.Center
+                  BorderColor: =If(ThisItem.action = "move", RGBA(0, 147, 173, 1), RGBA(170, 172, 172, 1))
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  Color: =If(ThisItem.action = "move", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+                  DisabledBorderColor: =RGBA(212, 213, 214, 1)
+                  DisabledColor: =RGBA(84, 88, 89, 1)
+                  DisabledFill: =RGBA(234, 235, 235, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =If(ThisItem.action = "move", RGBA(0, 147, 173, 1), RGBA(255, 255, 255, 1))
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Bold
+                  Height: =30
+                  HoverBorderColor: =RGBA(0, 147, 173, 1)
+                  HoverColor: =If(ThisItem.action = "move", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+                  HoverFill: =If(ThisItem.action = "move", RGBA(0, 147, 173, 1), RGBA(224, 242, 245, 1))
+                  OnSelect: |-
+                    =Patch(colSib, LookUp(colSib, Name_Clean = ThisItem.Name_Clean), {action: "move"})
+                  PressedBorderColor: =RGBA(0, 147, 173, 1)
+                  PressedColor: =If(ThisItem.action = "move", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+                  PressedFill: =If(ThisItem.action = "move", RGBA(0, 147, 173, 1), RGBA(224, 242, 245, 1))
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  Size: =9
+                  Text: ="Move to “" & Trim(txtRollParent.Text) & "”"
+                  VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+                  Width: =220
+                  X: =780
+                  Y: =5
+            - sibKeep:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =%Align.RESERVED%.Center
+                  BorderColor: =If(ThisItem.action = "keep", RGBA(84, 88, 89, 1), RGBA(170, 172, 172, 1))
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  Color: =If(ThisItem.action = "keep", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+                  DisabledBorderColor: =RGBA(212, 213, 214, 1)
+                  DisabledColor: =RGBA(84, 88, 89, 1)
+                  DisabledFill: =RGBA(234, 235, 235, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =If(ThisItem.action = "keep", RGBA(84, 88, 89, 1), RGBA(255, 255, 255, 1))
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Bold
+                  Height: =30
+                  HoverBorderColor: =RGBA(0, 147, 173, 1)
+                  HoverColor: =If(ThisItem.action = "keep", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+                  HoverFill: =If(ThisItem.action = "keep", RGBA(84, 88, 89, 1), RGBA(224, 242, 245, 1))
+                  OnSelect: |-
+                    =Patch(colSib, LookUp(colSib, Name_Clean = ThisItem.Name_Clean), {action: "keep"})
+                  PressedBorderColor: =RGBA(0, 147, 173, 1)
+                  PressedColor: =If(ThisItem.action = "keep", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+                  PressedFill: =If(ThisItem.action = "keep", RGBA(84, 88, 89, 1), RGBA(224, 242, 245, 1))
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  Size: =9
+                  Text: ="Keep current"
+                  VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+                  Width: =140
+                  X: =1008
+                  Y: =5
+            - sibRemove:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =%Align.RESERVED%.Center
+                  BorderColor: =If(ThisItem.action = "remove", RGBA(228, 0, 43, 1), RGBA(170, 172, 172, 1))
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  Color: =If(ThisItem.action = "remove", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+                  DisabledBorderColor: =RGBA(212, 213, 214, 1)
+                  DisabledColor: =RGBA(84, 88, 89, 1)
+                  DisabledFill: =RGBA(234, 235, 235, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =If(ThisItem.action = "remove", RGBA(228, 0, 43, 1), RGBA(255, 255, 255, 1))
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Bold
+                  Height: =30
+                  HoverBorderColor: =RGBA(0, 147, 173, 1)
+                  HoverColor: =If(ThisItem.action = "remove", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+                  HoverFill: =If(ThisItem.action = "remove", RGBA(228, 0, 43, 1), RGBA(224, 242, 245, 1))
+                  OnSelect: |-
+                    =Patch(colSib, LookUp(colSib, Name_Clean = ThisItem.Name_Clean), {action: "remove"})
+                  PressedBorderColor: =RGBA(0, 147, 173, 1)
+                  PressedColor: =If(ThisItem.action = "remove", RGBA(255, 255, 255, 1), RGBA(42, 44, 44, 1))
+                  PressedFill: =If(ThisItem.action = "remove", RGBA(228, 0, 43, 1), RGBA(224, 242, 245, 1))
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  Size: =9
+                  Text: ="Remove parent"
+                  VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+                  Width: =140
+                  X: =1156
+                  Y: =5
+      - pmNote:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =If(CountRows(Filter(colSib, action <> "move")) > 0, RGBA(142, 16, 0, 1), RGBA(0, 124, 88, 1))
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: |-
+              =If(CountRows(Filter(colSib, action <> "move")) > 0, "Heads up: kept entities stay on their current parent, so it will still have entities that disagree with this override. Entities with the parent removed will have no parent until someone sets one. To give one a different parent, keep it here and override it separately.", "All of them will move, so every entity under that parent will agree.")
+            VerticalAlign: =VerticalAlign.Top
+            Visible: =varRollPrompt
+            Width: =1306
+            X: =30
+            Y: =640
+      - pmSummary:
+          Control: Label@2.5.1
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(29, 23, 64, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =10
+            Text: ="Your " & CountRows(colSel) & " selected   +   move " & CountRows(Filter(colSib, action = "move")) & "   •   keep " & CountRows(Filter(colSib, action = "keep")) & "   •   remove parent " & CountRows(Filter(colSib, action = "remove"))
+            Visible: =varRollPrompt
+            Width: =860
+            X: =30
+            Y: =708
+      - btnPmConfirm:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =%Align.RESERVED%.Center
+            BorderColor: =RGBA(29, 23, 64, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(29, 23, 64, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 147, 173, 1)
+            OnSelect: |-
+              =With(
+                  {p: Trim(txtRollParent.Text), cm: Trim(txtRollComment.Text), batch: "B" & Text(Now(), "yyyymmddhhmmss"),
+                   nMove: CountRows(Filter(colSib, action = "move")), nKeep: CountRows(Filter(colSib, action = "keep")),
+                   nRemove: CountRows(Filter(colSib, action = "remove"))},
+                  ClearCollect(colRollSet, ForAll(colSel As a, {Name_Clean: a.Name_Clean, new_parent: p, role: "selected"}));
+                  Collect(colRollSet, ForAll(Filter(colSib, action <> "keep") As b,
+                      {Name_Clean: b.Name_Clean, new_parent: If(b.action = "move", p, ""),
+                       role: If(b.action = "move", "moved with selection from " & b.parent, "parent removed, was " & b.parent)}));
+                  Set(varRollOk, true);
+                  // one override row per entity (same batch). The view shows it immediately; the notebook applies it to Master_Name_Cleanup.
+                  IfError(
+                      ForAll(colRollSet As e,
+                          Patch('gold.parent_overrides', Defaults('gold.parent_overrides'), {batch_id: batch, Name_Clean: e.Name_Clean, new_parent: e.new_parent,
+                              previous_parent: Coalesce(LookUp('gold.vw_entities', Name_Clean = e.Name_Clean).Effective_Parent, ""),
+                              comment: cm & If(e.role = "selected", "", "   [" & e.role & "]"),
+                              applied_by: User().Email, applied_at: Now(), is_active: 1})),
+                      Set(varRollOk, false); Set(varRollMsg, "Save failed: " & FirstError.Message); Notify("Save failed: " & FirstError.Message, NotificationType.Error)
+                  );
+                  If(varRollOk,
+                      Refresh('gold.parent_overrides'); Refresh('gold.vw_entities'); Refresh('gold.vw_parents'); Refresh('gold.vw_review_stats');
+                      Set(varRollMsg, "Override applied (batch " & batch & "): " & CountRows(colSel) & " selected" &
+                          If(nMove > 0, ",  " & nMove & " moved with them", "") & If(nRemove > 0, ",  " & nRemove & " parent removed", "") &
+                          If(nKeep > 0, ",  " & nKeep & " kept on their old parent", "") & "   →   “" & p & "”");
+                      Notify("Override applied to " & CountRows(colRollSet) & If(CountRows(colRollSet) = 1, " entity", " entities"), NotificationType.Success);
+                      Clear(colSel); Clear(colSib); Set(varRollPrompt, false); Set(varRollParent, ""); Reset(txtRollParent); Reset(txtRollComment)
+                  )
+              )
+            PressedBorderColor: =RGBA(0, 147, 173, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 147, 173, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =11
+            Text: ="✓  Apply to " & (CountRows(colSel) + CountRows(Filter(colSib, action <> "keep"))) & " entities"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =varRollPrompt
+            Width: =280
+            X: =906
+            Y: =704
+      - btnPmBack:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =%Align.RESERVED%.Center
+            BorderColor: =RGBA(212, 213, 214, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(42, 44, 44, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =RGBA(42, 44, 44, 1)
+            HoverFill: =RGBA(224, 242, 245, 1)
+            OnSelect: =Set(varRollPrompt, false)
+            PressedBorderColor: =RGBA(0, 147, 173, 1)
+            PressedColor: =RGBA(42, 44, 44, 1)
+            PressedFill: =RGBA(224, 242, 245, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =11
+            Text: ="Back"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =varRollPrompt
+            Width: =140
+            X: =1196
+            Y: =704
+      - s2TabRemap:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =%Align.RESERVED%.Center
+            BorderColor: =RGBA(255, 255, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(29, 23, 64, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            HoverBorderColor: =RGBA(255, 255, 255, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 147, 173, 1)
+            OnSelect: =Navigate(NameRemap, ScreenTransition.None)
+            PressedBorderColor: =RGBA(255, 255, 255, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 147, 173, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =10
+            Text: ="Name remap"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Width: =140
+            X: =664
+            Y: =12
