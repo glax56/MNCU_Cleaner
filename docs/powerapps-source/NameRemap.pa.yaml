@@ -1,0 +1,1135 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  NameRemap:
+    Properties:
+      Fill: =RGBA(234, 235, 235, 1)
+      LoadingSpinnerColor: =RGBA(0, 147, 173, 1)
+      OnVisible: |-
+        =Set(varRemapLog, false);      // boolean - remap log view open
+        Set(varRemapTarget, "");      // text    - clean name picked from the existing list
+        Set(varRemapMsg, "");         // text    - result of the last remap / undo
+        Set(varRemapOk, true);        // boolean - did the last write succeed
+        ClearCollect(colRawSel, {Name_Raw: "", cur_clean: ""}); Clear(colRawSel);
+        ClearCollect(colRemapWork, {Name_Raw: "", cur_clean: ""}); Clear(colRemapWork)
+    Children:
+      - nrHdrBar:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(29, 23, 64, 1)
+            Height: =56
+            Width: =1366
+      - nrHdrTitle:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =56
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =12
+            Text: ="HUMAN VALIDATION & ENTITY MATCHING"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Width: =340
+            X: =24
+      - nrTabReview:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(255, 255, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(29, 23, 64, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            HoverBorderColor: =RGBA(255, 255, 255, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 147, 173, 1)
+            OnSelect: =Navigate(EntityMatching, ScreenTransition.None)
+            PressedBorderColor: =RGBA(255, 255, 255, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 147, 173, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =10
+            Text: ="Review queue"
+            Width: =140
+            X: =372
+            Y: =12
+      - nrTabRollup:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(255, 255, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(29, 23, 64, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            HoverBorderColor: =RGBA(255, 255, 255, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 147, 173, 1)
+            OnSelect: =Navigate(ParentRollup, ScreenTransition.None)
+            PressedBorderColor: =RGBA(255, 255, 255, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 147, 173, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =10
+            Text: ="Parent rollup"
+            Width: =140
+            X: =518
+            Y: =12
+      - nrTabRemap:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(255, 255, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(29, 23, 64, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            HoverBorderColor: =RGBA(255, 255, 255, 1)
+            HoverColor: =RGBA(29, 23, 64, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            PressedBorderColor: =RGBA(255, 255, 255, 1)
+            PressedColor: =RGBA(29, 23, 64, 1)
+            PressedFill: =RGBA(255, 255, 255, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =10
+            Text: ="Name remap"
+            Width: =140
+            X: =664
+            Y: =12
+      - nrHdrMode:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            Height: =20
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: ="FABRIC SQL  •  " & CountRows(Filter('gold.name_overrides', is_active = 1)) & " active remaps"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Width: =340
+            X: =820
+            Y: =18
+      - btnRemapLog:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 147, 173, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(0, 147, 173, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(64, 174, 194, 1)
+            OnSelect: =Set(varRemapLog, !varRemapLog)
+            PressedBorderColor: =RGBA(0, 147, 173, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(64, 174, 194, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =10
+            Text: =If(varRemapLog, "←  Back to remap", "⟲  Remap log")
+            Width: =172
+            X: =1176
+            Y: =12
+      - nrSelBg:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(170, 172, 172, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =2
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =688
+            Visible: =!varRemapLog
+            Width: =720
+            X: =16
+            Y: =68
+      - nrSelStrip:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(224, 242, 245, 1)
+            Height: =25
+            Visible: =!varRemapLog
+            Width: =718
+            X: =17
+            Y: =69
+      - nrSelTitle:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(29, 23, 64, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =25
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: ="1   SELECT RAW NAMES   —   click rows to select one or many"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =!varRemapLog
+            Width: =696
+            X: =28
+            Y: =69
+      - txtRawSearch:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(170, 172, 172, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(42, 44, 44, 1)
+            Default: =""
+            DelayOutput: =true
+            DisabledBorderColor: =ColorFade(Self.BorderColor, 40%)
+            DisabledColor: =ColorFade(Self.Color, 40%)
+            DisabledFill: =Self.Fill
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            FocusedBorderColor: =RGBA(0, 147, 173, 1)
+            FocusedBorderThickness: =3
+            Font: =Font.Arial
+            FontWeight: =%FontWeight.RESERVED%.Normal
+            Format: =%TextFormat.RESERVED%.Text
+            Height: =32
+            HintText: ="Search raw name or current clean name (starts with)"
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =Self.Color
+            HoverFill: =Self.Fill
+            PaddingLeft: =10
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =10
+            VirtualKeyboardMode: =%VirtualKeyboardMode.RESERVED%.Auto
+            Visible: =!varRemapLog
+            Width: =520
+            X: =30
+            Y: =102
+      - btnRawClearSel:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(212, 213, 214, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(42, 44, 44, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =28
+            HoverBorderColor: =RGBA(212, 213, 214, 1)
+            HoverColor: =RGBA(42, 44, 44, 1)
+            HoverFill: =RGBA(224, 242, 245, 1)
+            OnSelect: =Clear(colRawSel)
+            PressedBorderColor: =RGBA(212, 213, 214, 1)
+            PressedColor: =RGBA(42, 44, 44, 1)
+            PressedFill: =RGBA(224, 242, 245, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =9
+            Text: ="Clear selection"
+            Visible: =!varRemapLog
+            Width: =158
+            X: =564
+            Y: =104
+      - nrRawHeadBg:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(234, 235, 235, 1)
+            Height: =22
+            Visible: =!varRemapLog
+            Width: =692
+            X: =30
+            Y: =144
+      - nrRawHeadRaw:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(84, 88, 89, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =8
+            Text: ="RAW NAME"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =!varRemapLog
+            Width: =340
+            X: =40
+            Y: =144
+      - nrRawHeadClean:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(84, 88, 89, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =8
+            Text: ="CURRENT CLEAN NAME    (● = remapped)"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =!varRemapLog
+            Width: =324
+            X: =400
+            Y: =144
+      - galRaw:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DelayItemLoading: =false
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Height: =582
+            Items: =Sort(Filter('gold.vw_master_remapped', StartsWith(Name_Raw, txtRawSearch.Text) || StartsWith(Name_Clean_Effective, txtRawSearch.Text)), Name_Raw, SortOrder.Ascending)
+            LoadingSpinner: =LoadingSpinner.None
+            TemplateSize: =40
+            Transition: =%Transition.RESERVED%.None
+            Visible: =!varRemapLog
+            Width: =705
+            X: =30
+            Y: =166
+          Children:
+            - rawDivider:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 255, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =RGBA(212, 213, 214, 1)
+                  Height: =1
+                  Width: =692
+                  Y: =39
+            - rawName:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  BorderThickness: =0
+                  Color: =RGBA(42, 44, 44, 1)
+                  DisabledBorderColor: =RGBA(212, 213, 214, 1)
+                  DisabledColor: =RGBA(84, 88, 89, 1)
+                  DisabledFill: =RGBA(234, 235, 235, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =If(!IsBlank(LookUp(colRawSel, Name_Raw = ThisItem.Name_Raw)), RGBA(224, 242, 245, 1), RGBA(255, 255, 255, 1))
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Bold
+                  Height: =39
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(42, 44, 44, 1)
+                  HoverFill: =If(!IsBlank(LookUp(colRawSel, Name_Raw = ThisItem.Name_Raw)), RGBA(191, 228, 235, 1), RGBA(224, 242, 245, 1))
+                  OnSelect: |-
+                    =If(IsBlank(LookUp(colRawSel, Name_Raw = ThisItem.Name_Raw)), Collect(colRawSel, {Name_Raw: ThisItem.Name_Raw, cur_clean: Coalesce(ThisItem.Name_Clean_Effective, "")}), Remove(colRawSel, LookUp(colRawSel, Name_Raw = ThisItem.Name_Raw)))
+                  PaddingLeft: =10
+                  PaddingRight: =10
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedColor: =RGBA(42, 44, 44, 1)
+                  PressedFill: =If(!IsBlank(LookUp(colRawSel, Name_Raw = ThisItem.Name_Raw)), RGBA(191, 228, 235, 1), RGBA(224, 242, 245, 1))
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Size: =10
+                  Text: =If(!IsBlank(LookUp(colRawSel, Name_Raw = ThisItem.Name_Raw)), "☑   ", "☐   ") & ThisItem.Name_Raw
+                  Width: =360
+            - rawClean:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  BorderThickness: =0
+                  Color: =If(ThisItem.Name_Clean_Effective <> ThisItem.Name_Clean, RGBA(0, 147, 173, 1), RGBA(84, 88, 89, 1))
+                  DisabledBorderColor: =RGBA(212, 213, 214, 1)
+                  DisabledColor: =RGBA(84, 88, 89, 1)
+                  DisabledFill: =RGBA(234, 235, 235, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =If(!IsBlank(LookUp(colRawSel, Name_Raw = ThisItem.Name_Raw)), RGBA(224, 242, 245, 1), RGBA(255, 255, 255, 1))
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Normal
+                  Height: =39
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(42, 44, 44, 1)
+                  HoverFill: =If(!IsBlank(LookUp(colRawSel, Name_Raw = ThisItem.Name_Raw)), RGBA(191, 228, 235, 1), RGBA(224, 242, 245, 1))
+                  OnSelect: |-
+                    =If(IsBlank(LookUp(colRawSel, Name_Raw = ThisItem.Name_Raw)), Collect(colRawSel, {Name_Raw: ThisItem.Name_Raw, cur_clean: Coalesce(ThisItem.Name_Clean_Effective, "")}), Remove(colRawSel, LookUp(colRawSel, Name_Raw = ThisItem.Name_Raw)))
+                  PaddingLeft: =10
+                  PaddingRight: =10
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedColor: =RGBA(42, 44, 44, 1)
+                  PressedFill: =If(!IsBlank(LookUp(colRawSel, Name_Raw = ThisItem.Name_Raw)), RGBA(191, 228, 235, 1), RGBA(224, 242, 245, 1))
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Size: =10
+                  Text: =Coalesce(ThisItem.Name_Clean_Effective, "—") & If(ThisItem.Name_Clean_Effective <> ThisItem.Name_Clean, "   ●", "")
+                  Width: =332
+                  X: =360
+      - nrSetBg:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(170, 172, 172, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =2
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =688
+            Visible: =!varRemapLog
+            Width: =598
+            X: =752
+            Y: =68
+      - nrSetStrip:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(224, 242, 245, 1)
+            Height: =25
+            Visible: =!varRemapLog
+            Width: =596
+            X: =753
+            Y: =69
+      - nrSetTitle:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(29, 23, 64, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =25
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: ="2   CHOOSE THE CLEAN NAME TO MAP TO"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =!varRemapLog
+            Width: =574
+            X: =764
+            Y: =69
+      - nrSelCount:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(29, 23, 64, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =10
+            Text: =If(IsEmpty(colRawSel), "No raw names selected yet", CountRows(colRawSel) & If(CountRows(colRawSel) = 1, " raw name selected", " raw names selected"))
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =!varRemapLog
+            Width: =570
+            X: =766
+            Y: =100
+      - galRawSelected:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DelayItemLoading: =false
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Height: =120
+            Items: =colRawSel
+            LoadingSpinner: =LoadingSpinner.None
+            TemplateSize: =30
+            Transition: =%Transition.RESERVED%.None
+            Visible: =!varRemapLog
+            Width: =570
+            X: =766
+            Y: =124
+          Children:
+            - selRawLbl:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  Color: =RGBA(42, 44, 44, 1)
+                  DisabledColor: =RGBA(186, 186, 186, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Font: =Font.Arial
+                  Height: =30
+                  Live: =%Live.RESERVED%.Off
+                  Overflow: =%Overflow.RESERVED%.Hidden
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Role: =%TextRole.RESERVED%.Default
+                  Size: =9
+                  Text: |-
+                    =ThisItem.Name_Raw & "     (now: " & Coalesce(ThisItem.cur_clean, "—") & ")"
+                  VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+                  Width: =520
+                  Wrap: =false
+                  X: =8
+            - selRawRemove:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =RGBA(212, 213, 214, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  BorderThickness: =1
+                  Color: =RGBA(84, 88, 89, 1)
+                  DisabledBorderColor: =RGBA(212, 213, 214, 1)
+                  DisabledColor: =RGBA(84, 88, 89, 1)
+                  DisabledFill: =RGBA(234, 235, 235, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Bold
+                  Height: =22
+                  HoverBorderColor: =RGBA(212, 213, 214, 1)
+                  HoverColor: =RGBA(84, 88, 89, 1)
+                  HoverFill: =RGBA(224, 242, 245, 1)
+                  OnSelect: =Remove(colRawSel, LookUp(colRawSel, Name_Raw = ThisItem.Name_Raw))
+                  PressedBorderColor: =RGBA(212, 213, 214, 1)
+                  PressedColor: =RGBA(84, 88, 89, 1)
+                  PressedFill: =RGBA(224, 242, 245, 1)
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  Size: =9
+                  Text: ="✕"
+                  Width: =28
+                  X: =534
+                  Y: =4
+      - nrPickLbl:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(29, 23, 64, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =20
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: ="Pick an existing clean name"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =!varRemapLog
+            Width: =570
+            X: =766
+            Y: =252
+      - txtTargetSearch:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(170, 172, 172, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(42, 44, 44, 1)
+            Default: =""
+            DelayOutput: =true
+            DisabledBorderColor: =ColorFade(Self.BorderColor, 40%)
+            DisabledColor: =ColorFade(Self.Color, 40%)
+            DisabledFill: =Self.Fill
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            FocusedBorderColor: =RGBA(0, 147, 173, 1)
+            FocusedBorderThickness: =3
+            Font: =Font.Arial
+            FontWeight: =%FontWeight.RESERVED%.Normal
+            Format: =%TextFormat.RESERVED%.Text
+            Height: =32
+            HintText: ="Search clean names (starts with)"
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =Self.Color
+            HoverFill: =Self.Fill
+            PaddingLeft: =10
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =10
+            VirtualKeyboardMode: =%VirtualKeyboardMode.RESERVED%.Auto
+            Visible: =!varRemapLog
+            Width: =570
+            X: =766
+            Y: =274
+      - galTargets:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DelayItemLoading: =false
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Height: =150
+            Items: =Sort(Filter('gold.vw_entities', StartsWith(Name_Clean, txtTargetSearch.Text)), Name_Clean, SortOrder.Ascending)
+            LoadingSpinner: =LoadingSpinner.None
+            TemplateSize: =30
+            Transition: =%Transition.RESERVED%.None
+            Visible: =!varRemapLog
+            Width: =570
+            X: =766
+            Y: =310
+          Children:
+            - tgtPick:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  BorderThickness: =0
+                  Color: =RGBA(42, 44, 44, 1)
+                  DisabledBorderColor: =RGBA(212, 213, 214, 1)
+                  DisabledColor: =RGBA(84, 88, 89, 1)
+                  DisabledFill: =RGBA(234, 235, 235, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =If(ThisItem.Name_Clean = varRemapTarget, RGBA(224, 242, 245, 1), RGBA(255, 255, 255, 1))
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Normal
+                  Height: =30
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(42, 44, 44, 1)
+                  HoverFill: =RGBA(224, 242, 245, 1)
+                  OnSelect: =Set(varRemapTarget, ThisItem.Name_Clean); Reset(txtNewClean)
+                  PaddingLeft: =10
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedColor: =RGBA(42, 44, 44, 1)
+                  PressedFill: =RGBA(224, 242, 245, 1)
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Size: =9
+                  Text: =If(ThisItem.Name_Clean = varRemapTarget && IsBlank(Trim(txtNewClean.Text)), "◉   ", "○   ") & ThisItem.Name_Clean & "     (" & ThisItem.raw_count & " raw)"
+                  Width: =570
+      - nrNewLbl:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(29, 23, 64, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =20
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: ="…or type a NEW clean name   (overrides the pick above)"
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =!varRemapLog
+            Width: =570
+            X: =766
+            Y: =468
+      - txtNewClean:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(170, 172, 172, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(42, 44, 44, 1)
+            Default: =""
+            DelayOutput: =true
+            DisabledBorderColor: =ColorFade(Self.BorderColor, 40%)
+            DisabledColor: =ColorFade(Self.Color, 40%)
+            DisabledFill: =Self.Fill
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            FocusedBorderColor: =RGBA(0, 147, 173, 1)
+            FocusedBorderThickness: =3
+            Font: =Font.Arial
+            FontWeight: =%FontWeight.RESERVED%.Normal
+            Format: =%TextFormat.RESERVED%.Text
+            Height: =32
+            HintText: ="New clean name"
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =Self.Color
+            HoverFill: =Self.Fill
+            PaddingLeft: =10
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =10
+            VirtualKeyboardMode: =%VirtualKeyboardMode.RESERVED%.Auto
+            Visible: =!varRemapLog
+            Width: =570
+            X: =766
+            Y: =490
+      - nrTargetLbl:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(0, 147, 173, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =10
+            Text: |-
+              =If(IsBlank(If(!IsBlank(Trim(txtNewClean.Text)), Trim(txtNewClean.Text), varRemapTarget)), "Will map to:   —", "Will map to:   “" & If(!IsBlank(Trim(txtNewClean.Text)), Trim(txtNewClean.Text), varRemapTarget) & "”" & If(!IsBlank(Trim(txtNewClean.Text)) && IsBlank(LookUp('gold.vw_entities', Name_Clean = Trim(txtNewClean.Text))), "   (new)", ""))
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =!varRemapLog
+            Width: =570
+            X: =766
+            Y: =528
+      - txtRemapComment:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Align: =%Align.RESERVED%.Left
+            BorderColor: =RGBA(170, 172, 172, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(42, 44, 44, 1)
+            Default: =""
+            DelayOutput: =true
+            DisabledBorderColor: =ColorFade(Self.BorderColor, 40%)
+            DisabledColor: =ColorFade(Self.Color, 40%)
+            DisabledFill: =Self.Fill
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            FocusedBorderColor: =RGBA(0, 147, 173, 1)
+            FocusedBorderThickness: =3
+            Font: =Font.Arial
+            FontWeight: =%FontWeight.RESERVED%.Normal
+            Format: =%TextFormat.RESERVED%.Text
+            Height: =76
+            HintText: ="Reason for this remap (required)"
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =Self.Color
+            HoverFill: =Self.Fill
+            Mode: =TextMode.MultiLine
+            PaddingLeft: =10
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =10
+            VirtualKeyboardMode: =%VirtualKeyboardMode.RESERVED%.Auto
+            Visible: =!varRemapLog
+            Width: =570
+            X: =766
+            Y: =556
+      - nrMsg:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =If(StartsWith(varRemapMsg, "Save failed") || StartsWith(varRemapMsg, "Undo failed"), RGBA(168, 0, 0, 1), RGBA(0, 147, 173, 1))
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            Height: =26
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: =varRemapMsg
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =!varRemapLog
+            Width: =570
+            Wrap: =false
+            X: =766
+            Y: =638
+      - btnRemapApply:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(29, 23, 64, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =0
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =If(IsEmpty(colRawSel), DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =RGBA(29, 23, 64, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            HoverBorderColor: =RGBA(0, 147, 173, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 147, 173, 1)
+            OnSelect: |-
+              =With(
+                  {t: If(!IsBlank(Trim(txtNewClean.Text)), Trim(txtNewClean.Text), varRemapTarget), cm: Trim(txtRemapComment.Text)},
+                  If(
+                      IsEmpty(colRawSel), Notify("Select at least one raw name on the left", NotificationType.Warning),
+                      IsBlank(t), Notify("Pick an existing clean name or type a new one", NotificationType.Warning); SetFocus(txtNewClean),
+                      IsBlank(cm), Notify("Add a reason for this remap", NotificationType.Warning); SetFocus(txtRemapComment),
+                      // skip raw names that already sit on the target clean name
+                      ClearCollect(colRemapWork, Filter(colRawSel, cur_clean <> t));
+                      If(
+                          IsEmpty(colRemapWork), Notify("Every selected raw name already maps to “" & t & "”", NotificationType.Information),
+                          Set(varRemapOk, true);
+                          // one row per raw name. vw_master_remapped applies the latest active row, so the change shows everywhere at once.
+                          IfError(
+                              ForAll(colRemapWork As a,
+                                  Patch('gold.name_overrides', Defaults('gold.name_overrides'), {Name_Raw: a.Name_Raw, previous_clean: a.cur_clean, new_clean: t,
+                                      comment: cm, applied_by: User().Email, applied_at: Now(), is_active: 1})),
+                              Set(varRemapOk, false); Set(varRemapMsg, "Save failed: " & FirstError.Message); Notify("Save failed: " & FirstError.Message, NotificationType.Error)
+                          );
+                          If(varRemapOk,
+                              Refresh('gold.name_overrides'); Refresh('gold.vw_master_remapped'); Refresh('gold.vw_entities'); Refresh('gold.vw_review_stats');
+                              Set(varRemapMsg, "Remapped " & CountRows(colRemapWork) & If(CountRows(colRemapWork) = 1, " raw name", " raw names") & "   →   “" & t & "”");
+                              Notify("Remapped " & CountRows(colRemapWork) & If(CountRows(colRemapWork) = 1, " raw name", " raw names"), NotificationType.Success);
+                              Clear(colRawSel); Set(varRemapTarget, ""); Reset(txtNewClean); Reset(txtTargetSearch); Reset(txtRemapComment)
+                          )
+                      )
+                  )
+              )
+            PressedBorderColor: =RGBA(0, 147, 173, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 147, 173, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =11
+            Text: =If(IsEmpty(colRawSel), "✓  Apply remap", "✓  Remap " & CountRows(colRawSel) & If(CountRows(colRawSel) = 1, " raw name", " raw names"))
+            Visible: =!varRemapLog
+            Width: =330
+            X: =766
+            Y: =670
+      - btnRemapClear:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(212, 213, 214, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =1
+            Color: =RGBA(42, 44, 44, 1)
+            DisabledBorderColor: =RGBA(212, 213, 214, 1)
+            DisabledColor: =RGBA(84, 88, 89, 1)
+            DisabledFill: =RGBA(234, 235, 235, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            HoverBorderColor: =RGBA(212, 213, 214, 1)
+            HoverColor: =RGBA(42, 44, 44, 1)
+            HoverFill: =RGBA(224, 242, 245, 1)
+            OnSelect: =Clear(colRawSel); Set(varRemapTarget, ""); Set(varRemapMsg, ""); Reset(txtNewClean); Reset(txtTargetSearch); Reset(txtRemapComment)
+            PressedBorderColor: =RGBA(212, 213, 214, 1)
+            PressedColor: =RGBA(42, 44, 44, 1)
+            PressedFill: =RGBA(224, 242, 245, 1)
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Size: =11
+            Text: ="Clear form"
+            Visible: =!varRemapLog
+            Width: =230
+            X: =1106
+            Y: =670
+      - nrLogBg:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(170, 172, 172, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            BorderThickness: =2
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =688
+            Visible: =varRemapLog
+            Width: =1334
+            X: =16
+            Y: =68
+      - nrLogStrip:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 255, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Fill: =RGBA(224, 242, 245, 1)
+            Height: =25
+            Visible: =varRemapLog
+            Width: =1332
+            X: =17
+            Y: =69
+      - nrLogTitle:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            Color: =RGBA(29, 23, 64, 1)
+            DisabledColor: =RGBA(186, 186, 186, 1)
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =25
+            Live: =%Live.RESERVED%.Off
+            Overflow: =%Overflow.RESERVED%.Hidden
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =%TextRole.RESERVED%.Default
+            Size: =9
+            Text: ="REMAP LOG   —   newest first.  Undo puts the raw name back on its previous active remap, else its original clean name."
+            VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+            Visible: =varRemapLog
+            Width: =1300
+            X: =28
+            Y: =69
+      - galRemapLog:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =%BorderStyle.RESERVED%.Solid
+            DelayItemLoading: =false
+            DisplayMode: =%DisplayMode.RESERVED%.Edit
+            Height: =644
+            Items: =Sort('gold.name_overrides', override_id, SortOrder.Descending)
+            LoadingSpinner: =LoadingSpinner.None
+            TemplateSize: =56
+            Transition: =%Transition.RESERVED%.None
+            Visible: =varRemapLog
+            Width: =1306
+            X: =30
+            Y: =104
+          Children:
+            - logDivider:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 255, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =RGBA(212, 213, 214, 1)
+                  Height: =1
+                  Width: =1306
+                  Y: =55
+            - logLine1:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  Color: =If(ThisItem.is_active = 1, RGBA(42, 44, 44, 1), RGBA(84, 88, 89, 1))
+                  DisabledColor: =RGBA(186, 186, 186, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Bold
+                  Height: =22
+                  Live: =%Live.RESERVED%.Off
+                  Overflow: =%Overflow.RESERVED%.Hidden
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Role: =%TextRole.RESERVED%.Default
+                  Size: =10
+                  Text: =ThisItem.Name_Raw & "     " & Coalesce(ThisItem.previous_clean, "—") & "   →   " & ThisItem.new_clean
+                  VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+                  Width: =960
+                  Wrap: =false
+                  X: =10
+                  Y: =6
+            - logLine2:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  Color: =RGBA(84, 88, 89, 1)
+                  DisabledColor: =RGBA(186, 186, 186, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Font: =Font.Arial
+                  Height: =20
+                  Live: =%Live.RESERVED%.Off
+                  Overflow: =%Overflow.RESERVED%.Hidden
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Role: =%TextRole.RESERVED%.Default
+                  Size: =9
+                  Text: =ThisItem.applied_by & "  •  " & Text(ThisItem.applied_at, "mmm d h:mm AM/PM") & "  •  “" & ThisItem.comment & "”" & If(ThisItem.is_active = 1, "", "   •   undone by " & ThisItem.undone_by & " " & Text(ThisItem.undone_at, "mmm d h:mm AM/PM"))
+                  VerticalAlign: =%VerticalAlign.RESERVED%.Middle
+                  Width: =960
+                  Wrap: =false
+                  X: =10
+                  Y: =30
+            - btnRemapUndo:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =RGBA(212, 213, 214, 1)
+                  BorderStyle: =%BorderStyle.RESERVED%.Solid
+                  BorderThickness: =1
+                  Color: =RGBA(42, 44, 44, 1)
+                  DisabledBorderColor: =RGBA(212, 213, 214, 1)
+                  DisabledColor: =RGBA(84, 88, 89, 1)
+                  DisabledFill: =RGBA(234, 235, 235, 1)
+                  DisplayMode: =%DisplayMode.RESERVED%.Edit
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Font: =Font.Arial
+                  FontWeight: =FontWeight.Bold
+                  Height: =30
+                  HoverBorderColor: =RGBA(212, 213, 214, 1)
+                  HoverColor: =RGBA(42, 44, 44, 1)
+                  HoverFill: =RGBA(224, 242, 245, 1)
+                  OnSelect: |-
+                    =Set(varRemapOk, true);
+                    // mark the row undone; the raw name falls back to its previous active remap, else its original clean name
+                    IfError(
+                        Patch('gold.name_overrides', LookUp('gold.name_overrides', override_id = ThisItem.override_id), {is_active: 0, undone_by: User().Email, undone_at: Now()}),
+                        Set(varRemapOk, false); Set(varRemapMsg, "Undo failed: " & FirstError.Message); Notify("Undo failed: " & FirstError.Message, NotificationType.Error)
+                    );
+                    If(varRemapOk,
+                        Refresh('gold.name_overrides'); Refresh('gold.vw_master_remapped'); Refresh('gold.vw_entities');
+                        Set(varRemapMsg, "Undone: " & ThisItem.Name_Raw);
+                        Notify("Undone: " & ThisItem.Name_Raw, NotificationType.Information)
+                    )
+                  PressedBorderColor: =RGBA(212, 213, 214, 1)
+                  PressedColor: =RGBA(42, 44, 44, 1)
+                  PressedFill: =RGBA(224, 242, 245, 1)
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  Size: =9
+                  Text: ="↺  Undo"
+                  Visible: =ThisItem.is_active = 1
+                  Width: =96
+                  X: =1190
+                  Y: =13

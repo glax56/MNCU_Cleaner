@@ -1,0 +1,98 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+App:
+  Properties:
+    OnStart: |-
+      =// ===================== 1. VARIABLES =====================
+      // Every variable in the app is declared here once, with a value of the right type.
+      Set(varLoaded, false);       // boolean  - true once the data sources are connected
+      Set(varLoadedAt, Now());     // datetime - time of the last load / refresh
+      Set(varSaveOk, true);        // boolean  - did the last database write succeed
+      Set(varLastMsg, "");         // text     - result of the last save / undo, shown under the action buttons
+      Set(varSelId, "");            // text     - pair_key of the open record ("" = none)
+      Set(varRec, LookUp('gold.vw_review_queue', pair_key = "~none~"));   // record - the open queue row (refreshed whenever a record opens)
+      Set(varPick, 1);             // number   - option chosen: 1 proposed, 2 runner-up, 3 master pick, 4 new entity
+      Set(varAltId, "");           // text     - Name_Clean chosen in option 3 ("" = none)
+      Set(varTried, "");           // text     - "", "reject" or "manual" (drives the comment warning)
+      Set(varPicker, "");          // text     - which pick list is open: "", "parent", "industry", "client_type"
+      Set(varParent, "");          // text     - chosen parent company
+      Set(varIndustry, "");        // text     - chosen industry (from dim_client_attributes)
+      Set(varClientType, "");      // text     - chosen client type (from dim_client_attributes)
+      Set(varStatus, "all");       // text     - queue filter: "all", "token", "margin", "agent"
+      Set(varBand, "all");         // text     - score band: "all", "90", "85", "lt85"
+      Set(varSort, "mentions");    // text     - "mentions" (default: Source_Count), "score_desc", "score_asc", "name"
+      Set(varShowAudit, false);    // boolean  - audit log view open
+      Set(varShowAgents, false);   // boolean  - agent findings pop-up open
+      Set(varRollAudit, false);    // boolean  - Parent rollup page: override log view open
+      Set(varRollFilter, "all");   // text     - Parent rollup list filter: "all", "override", "noparent"
+      Set(varRollParent, "");      // text     - parent picked from the existing-parents list
+      Set(varRollMsg, "");         // text     - result of the last override apply / undo
+      Set(varRollOk, true);        // boolean  - did the last override write succeed
+      Set(varRollPrompt, false);   // boolean  - "other entities share this parent" prompt open
+      Set(varAgent, {has: false, v1: "", conf: "", math: "", factors: "", v2: "", finding: "", evidence: "", extra: ""});   // record - parsed agent note for the open record
+
+      // ===================== 2. DATA =====================
+      // One connection: SQL Server > Microsoft Entra ID Integrated, to the Fabric SQL database. Add these from it:
+      //   [gold].[review_decisions] and [gold].[parent_overrides]  (read/write)
+      //   [gold].[dim_client_attributes]                    (read)
+      //   [gold].[vw_review_queue], [gold].[vw_entities], [gold].[vw_parents], [gold].[vw_review_stats]  (read-only views over the gold tables)
+      // Big tables are never loaded: galleries and lookups query SQL directly (delegated).
+      // Only the small Industry / Client type list is held in memory.
+      ClearCollect(colDims, ForAll('gold.dim_client_attributes' As dm, {dim_id: Value(dm.dim_id), dim_type: Text(dm.dim_type), dim_value: Text(dm.dim_value),
+          sort_order: Value(dm.sort_order), is_active: Value(dm.is_active)}));
+      ClearCollect(colSel, {Name_Clean: "", parent: ""}); Clear(colSel);
+      ClearCollect(colSib, {Name_Clean: "", parent: "", action: ""}); Clear(colSib);
+      ClearCollect(colSibParents, {p: ""}); Clear(colSibParents);
+      ClearCollect(colRollSet, {Name_Clean: "", new_parent: "", role: ""}); Clear(colRollSet);
+      ClearCollect(colOvWork, {override_id: 0, Name_Clean: ""}); Clear(colOvWork);
+      Set(varLoaded, true);
+      Set(varLoadedAt, Now());
+
+      // ===================== 3. FIRST RECORD (option 1 pre-selected) =====================
+      Set(varSelId, Coalesce(First(Sort(Filter('gold.vw_review_queue', IsBlank(human_decision)), Source_Count, SortOrder.Descending)).pair_key, ""));
+      Set(varRec, LookUp('gold.vw_review_queue', pair_key = varSelId));
+      With(
+          {n: Coalesce(varRec.agent_note, "")},
+          With(
+              {parts: Split(n, " | ")},
+              With(
+                  {a1: Coalesce(First(Filter(parts, StartsWith(Value, "agent1:"))).Value, ""),
+                   a2: Coalesce(First(Filter(parts, StartsWith(Value, "agent2:"))).Value, ""),
+                   ex: Concat(Filter(parts, !StartsWith(Value, "agent1:") && !StartsWith(Value, "agent2:")), Value, Char(10))},
+                  With(
+                      {pc: Find("conf=", a1), pm: Find("mathcheck=", a1), pd: Find(" - ", a1), p2: Find(" - ", a2), pe: Find("evidence=", a2)},
+                      Set(varAgent, {
+                          has: !IsBlank(n),
+                          v1: If(IsBlank(a1), "", Trim(Mid(a1, 8, Coalesce(Find(" conf=", a1), Len(a1) + 1) - 8))),
+                          conf: If(IsBlank(pc), "", Trim(Mid(a1, pc + 5, Coalesce(Find(" ", a1, pc), Len(a1) + 1) - pc - 5))),
+                          math: If(IsBlank(pm), "", Trim(Mid(a1, pm + 10, Coalesce(Find(" ", a1, pm), Len(a1) + 1) - pm - 10))),
+                          factors: If(IsBlank(pd), "", "•  " & Substitute(Mid(a1, pd + 3, Len(a1)), ", ", Char(10) & "•  ")),
+                          v2: If(IsBlank(a2), "", Trim(Mid(a2, 8, Coalesce(p2, Len(a2) + 1) - 8))),
+                          finding: If(IsBlank(p2), "", Trim(Mid(a2, p2 + 3, Coalesce(pe, Len(a2) + 1) - p2 - 3))),
+                          evidence: If(IsBlank(pe), "", Trim(Mid(a2, pe + 9, Len(a2)))),
+                          extra: Substitute(Substitute(ex, "parent=", "Suggested parent: "), "basis=", "Basis: ")
+                      })
+                  )
+              )
+          )
+      ); With({r: varRec},
+          With(
+              {src: If(varPick = 2, LookUp('gold.vw_entities', Name_Clean = r.runner_up),
+                       varPick = 3, LookUp('gold.vw_entities', Name_Clean = varAltId),
+                       varPick = 4, Blank(),
+                       LookUp('gold.vw_entities', Name_Clean = r.proposed_clean))},
+              Set(varParent, If(!IsBlank(r.human_decision), Coalesce(r.final_parent, ""),
+                                varPick = 4, "",
+                                varPick = 1, Coalesce(src.Effective_Parent, r.suggested_parent, ""),
+                                Coalesce(src.Effective_Parent, "")));
+              Set(varIndustry, If(!IsBlank(r.human_decision), Coalesce(r.final_industry, ""), Coalesce(src.Industry, "")));
+              Set(varClientType, If(!IsBlank(r.human_decision), Coalesce(r.final_client_type, ""), Coalesce(src.Client_Type, "")))
+          )
+      )
+    Theme: =PowerAppsTheme

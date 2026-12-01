@@ -1,0 +1,51 @@
+id: mncu-cleaner
+name: mncu-cleaner
+version: 1.0.0
+
+services:
+  auth:
+    enabled: true
+    allowedRedirectUris:
+      - http://localhost:5173
+      - http://localhost:5173/auth/callback
+    fabric:
+      enabled: true
+
+  # The app owns no tables of its own. Every read and write goes to the existing
+  # MNCU_Operational_Hub SQL database through the "mncu" connector below.
+  data:
+    enabled: false
+
+  staticHosting:
+    enabled: true
+    folder: dist
+    buildCommand: npm run build
+    indexDocument: index.html
+    assetAccess: protected
+
+# ---------------------------------------------------------------------------
+# Connector to the Fabric SQL database (MNCU_Operational_Hub).
+# Do not hand-write this block: create it with the CLI (see README, step 3):
+#
+#   npx rayfin connector add --type fabric-sqldatabase \
+#     --workspace-id <workspace-id> --item-id <sql-database-item-id> \
+#     --name mncu --operations read,create,update
+#
+# Then set   auth: { type: delegated }   on the entry so every save is made as the
+# signed-in reviewer (same as the Power App's Entra ID connection).
+# The finished entry should look like this:
+#
+# connectors:
+#   - name: mncu
+#     type: fabric-sqldatabase
+#     version: <written by the CLI>
+#     config:
+#       workspaceId: "<workspace-id>"
+#       itemId: "<sql-database-item-id>"
+#     auth:
+#       type: delegated
+#     operations:
+#       - name: read
+#       - name: create
+#       - name: update
+# ---------------------------------------------------------------------------
